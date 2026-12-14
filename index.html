@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Sawsene Kaikaa</title>
+    <style>
+        :root {
+            --primary-color: #1e3a5f;
+            --accent-color: #3b82f6;
+            --bg-sidebar: #f1f5f9;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #e2e8f0;
+            color: var(--text-dark);
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .cv-container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #ffffff;
+            display: grid;
+            grid-template-columns: 32% 68%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        /* Colonne de gauche */
+        .sidebar {
+            background-color: var(--bg-sidebar);
+            padding: 30px 25px;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .sidebar h2 {
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+
+        .sidebar h2:first-child {
+            margin-top: 0;
+        }
+
+        .contact-list, .sidebar-list {
+            list-style: none;
+            font-size: 0.9rem;
+        }
+
+        .contact-list li {
+            margin-bottom: 8px;
+            word-break: break-word;
+        }
+
+        .contact-list strong {
+            color: var(--primary-color);
+        }
+
+        .sidebar-list li {
+            margin-bottom: 10px;
+        }
+
+        .skill-category {
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* Colonne de droite */
+        .main-content {
+            padding: 35px 35px;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            letter-spacing: 1.5px;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            text-align: justify;
+        }
+
+        .main-content h2 {
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            margin-top: 22px;
+            margin-bottom: 14px;
+        }
+
+        .item {
+            margin-bottom: 16px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 3px;
+        }
+
+        .item-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .item-date {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .item-subtitle {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .item-desc {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .research-group {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+            margin-top: 10px;
+            margin-bottom: 8px;
+        }
+
+        .research-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .research-list > li {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .research-title {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .skills-mobilized {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            padding-left: 12px;
+            border-left: 2px solid var(--accent-color);
+            margin-top: 3px;
+        }
+
+        /* Responsive pour mobile */
+        @media (max-width: 768px) {
+            .cv-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+        }
+
+        /* Optimisation pour l'impression / Export PDF */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .cv-container {
+                box-shadow: none;
+                max-width: 100%;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cv-container">
+    <!-- COLONNE GAUCHE -->
+    <aside class="sidebar">
+        <h2>Contact</h2>
+        <ul class="contact-list">
+            <li><strong>Email :</strong><br><a href="mailto:sawsenekaikaa@gmail.com" style="color: inherit; text-decoration: none;">sawsenekaikaa@gmail.com</a></li>
+            <li><strong>Téléphone :</strong><br>07.75.95.26.27</li>
+        </ul>
+
+        <h2>Compétences Informatiques</h2>
+        <ul class="sidebar-list">
+            <li>
+                <span class="skill-category">Statistiques et Données</span>
+                Modélisation statistique, traitement de données avec R et Excel, méthodologie d'enquêtes (qualitatives et quantitatives), analyse de données.
+            </li>
+            <li>
+                <span class="skill-category">Logiciels & Programmation</span>
+                RStudio, Python, SQL, Java.
+            </li>
+            <li>
+                <span class="skill-category">Bureautique</span>
+                Excel, Word.
+            </li>
+        </ul>
+
+        <h2>Langues</h2>
+        <ul class="sidebar-list">
+            <li><strong>Français :</strong> Langue maternelle</li>
+            <li><strong>Anglais :</strong> Niveau C1 (Bonne maîtrise orale et écrite)</li>
+            <li><strong>Espagnol :</strong> Niveau C1 (Section Européenne, Certification DELE)</li>
+        </ul>
+
+        <h2>Qualités</h2>
+        <ul class="sidebar-list">
+            <li><strong>Rigueur :</strong> Souci du détail dans les travaux scientifiques</li>
+            <li><strong>Esprit d'équipe :</strong> Expérience de travail en groupe dans des projets scolaires et extrascolaires</li>
+            <li><strong>Précision :</strong> Gestion et analyse de données avec précision</li>
+            <li><strong>Adaptabilité :</strong> Approche interdisciplinaire</li>
+        </ul>
+
+        <h2>Informations Complémentaires</h2>
+        <ul class="sidebar-list">
+            <li>Permis de conduire</li>
+            <li>BAFA (Brevet d'aptitude aux fonctions d'animateur) obtenu en 2025</li>
+        </ul>
+    </aside>
+
+    <!-- COLONNE DROITE -->
+    <main class="main-content">
+        <header>
+            <h1>SAWSENE KAIKAA</h1>
+            <div class="subtitle"> Analyse de données et enquêtes statistiques</div>
+            <p class="intro">
+                Étudiante en troisième année de Licence MIASHS (Mathématiques et Informatique appliquées aux Sciences Humaines et Sociales) à Aix-Marseille Université. J'aspire à développer mes compétences en programmation et en statistiques pour pouvoir contribuer à des projets de recherche et d'analyse de données.
+        </header>
+
+        <section>
+            <h2>Formation Scolaire</h2>
+            
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">Licence MIASHS — Troisième Année (L3)</span>
+                    <span class="item-date">2026 - 2027</span>
+                </div>
+                <div class="item-subtitle">Aix-Marseille Université</div>
+                <p class="item-desc">Mathématiques et informatique appliquées aux Sciences Sociales.</p>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">Licence MIASHS — Deuxième Année (L2)</span>
+                    <span class="item-date">2025 - 2026</span>
+                </div>
+                <div class="item-subtitle">Aix-Marseille Université</div>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">Classes Préparatoires aux Grandes Écoles d'Ingénieurs</span>
+                    <span class="item-date">2024 - 2025</span>
+                </div>
+                <div class="item-subtitle">Lycée Dumont d'Urville</div>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">Baccalauréat Scientifique — Mention Très Bien</span>
+                    <span class="item-date">2024</span>
+                </div>
+                <p class="item-desc">Option Maths Expertes et Section Européenne Espagnol.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Enquêtes de Recherche</h2>
+
+            <div class="research-group">Épistémologie, théories et méthodes en sociologie (2025 - 2026)</div>
+            <ul class="research-list">
+                <li>
+                    <div class="research-title">1) Les usages différenciés de l'IA dans l'éducation chez les jeunes</div>
+                    <div class="skills-mobilized"><strong>Compétences mobilisées :</strong> Récolte de données par questionnaire, tri et nettoyage de données, étude et analyse de bases de données.</div>
+                </li>
+                <li>
+                    <div class="research-title">2) Punitions et contexte scolaire : une analyse comparative dans quatre collèges de l'académie d'Aix-Marseille</div>
+                    <div class="skills-mobilized"><strong>Compétences mobilisées :</strong> Analyse comparative qualitative et quantitative, traitement de données d'enquêtes sous R, rédaction de rapport de synthèse.</div>
+                </li>
+            </ul>
+
+            <div class="research-group">Psychologie sociale (2025 - 2026)</div>
+            <ul class="research-list">
+                <li>
+                    <div class="research-title">3) Enquête sur la socialisation du sport</div>
+                    <div class="skills-mobilized"><strong>Compétences mobilisées :</strong> Étude empirique des représentations sociales et des pratiques sportives, analyse méthodologique des données d'enquête.</div>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Expérience Professionnelle</h2>
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">Animatrice en centre de loisirs</span>
+                    <span class="item-date">Depuis 2024</span>
+                </div>
+                <div class="item-subtitle">Étés et vacances scolaires</div>
+                <p class="item-desc">Encadrement, animation et gestion de groupe.</p>
+            </div>
+        </section>
+    </main>
+</div> 
+
+</body>
+</html> 
